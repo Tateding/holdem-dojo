@@ -1,38 +1,30 @@
 # Hold'em Dojo
 
-An approachable, browser-based Texas Hold'em learning tool for complete beginners. Start by learning the cards, then understand blinds, calling, checking, folding, and showdown through playable practice tables.
+[Open the Chinese-language trainer](https://holdem-dojo-cn.taitingding.chatgpt.site)
 
-**Live site:** [holdem-dojo-cn.taitingding.chatgpt.site](https://holdem-dojo-cn.taitingding.chatgpt.site)
+Play a hand, choose an action, then open the coach panel to compare your estimated equity with the cost of calling. The lessons start with hand rankings and blinds and progress to decisions against multiple opponents.
 
-Hold'em Dojo has no deposits, matchmaking, leaderboard, or real-money play. It is a learning and practice product, not a gambling product.
+| Mode | What you practice |
+| --- | --- |
+| Lessons | Read the board, follow the betting rounds and identify the winning hand. |
+| Heads-up | Play continuous cash or tournament hands against three levels of computer opponents. |
+| Six-max | Make individual decisions from different seats after other players have acted. |
 
-## Included
+## How the coach evaluates a call
 
-- A zero-to-first-hand course covering cards, winning, streets, actions, and hand rankings.
-- Heads-up practice with cash games, tournaments, rebuys, and three strategy-AI difficulty levels.
-- Six-max decision training with changing positions, prior actions, and multiway decisions.
-- A closable coach panel for equity, pot-odds, and hand reviews after you decide.
+Suppose the pot contains 90 chips after an opponent bets and calling costs 30. A call brings the pot to 120, so the break-even equity is **30 / 120 = 25%** if betting ends here. With another betting round ahead, future bets can change the value of the call.
 
-> Six-max is decision training, not a continuous full-ring cash-game simulator. It does not yet model side pots or every multiway rule.
+The [trainer](app/poker-trainer.tsx) samples possible deals to estimate equity. The default sample counts are 240 for heads-up and 300 for multiway estimates. Close decisions can vary between runs. The coach applies thresholds to these estimates and the pot odds, so its recommendations are heuristics.
 
-## Run locally
+Six-max exercises cover selected situations and omit side pots. Practice uses simulated chips. The browser saves statistics in local storage.
 
-Requires Node.js 22.13 or later.
+## Local development
 
-```bash
-npm install
+Use Node.js 22.13 or later. From the repository root, run
+
+```sh
+npm ci
 npm run dev
 ```
 
-## Verify and publish
-
-```bash
-npm run lint
-npm test
-npm run build
-```
-
-## Product boundaries
-
-- The AI is a practice-oriented strategy opponent, not a GTO solver or professional human-level bot.
-- Practice statistics remain only in the current browser's local storage.
+Run `npm run lint` for static checks. `npm test` builds the application and runs the [rendered HTML tests](tests/rendered-html.test.mjs), which check the document shell and public-facing content.
